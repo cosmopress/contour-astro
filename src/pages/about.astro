@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import studio from '../assets/studio.webp';
+import Process from '../components/Process.astro';
+import { services } from '../data/services';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../site.config';
+
+const studioSizes = '(max-width: 52rem) 90vw, 48vw';
+const steps = [
+  { heading: 'Walk through', body: 'We look at what you use today. I ask to see the shelf, the street corner or the page where the design has to work.' },
+  { heading: 'Make a rough', body: 'You get something tangible early. We fold a carton, pin up a sign or leaf through a paper dummy before we settle on a direction.' },
+  { heading: 'Go to press', body: 'I check the final proofs with your supplier and package up the files your team will need for the next edition.' },
+];
+---
+
+<BaseLayout title="About" description="Inside the studio, from the first paper model to the final press check.">
+  <section class="page-intro split" id="studio">
+    <div>
+      <h1>The studio.</h1>
+      <p>{siteConfig.author} · {siteConfig.studio.location}</p>
+      <p>I’m an independent graphic designer. I work with publishers, small businesses and public spaces on things you can pick up, unfold or follow home.</p>
+      <p>There’s a shelf here for every paper sample I’ve ever kept. It’s usually where the work begins.</p>
+    </div>
+    <Image src={studio} alt="Sunlight across a studio worktable with a red lamp, circle proofs and coloured paper." width={720} sizes={studioSizes} priority />
+  </section>
+  <section id="services" class="chapter">
+    <div class="section-header"><h2>Services</h2></div>
+    {services.map(service => (
+      <div class="ledger">
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+        <small>{service.deliverables}</small>
+      </div>
+    ))}
+  </section>
+  <Process id="process" title="How we’ll work together" items={steps} />
+</BaseLayout>

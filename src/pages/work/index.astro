@@ -1,0 +1,16 @@
+---
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedProjects } from '../../lib/projects';
+
+
+const projects = await getPublishedProjects();
+---
+
+<BaseLayout title="Work" description="Design projects across identity, packaging, editorial, and art direction.">
+  <header class="page-intro" id="work">
+    <h1>Work.</h1>
+    <p>Projects in identity, packaging, editorial, and art direction.</p>
+  </header>
+  <ProjectGrid {projects} />
+</BaseLayout>

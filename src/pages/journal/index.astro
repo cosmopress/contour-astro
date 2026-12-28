@@ -1,0 +1,15 @@
+---
+import Notes from '../../components/Notes.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNotes } from '../../lib/journal';
+const notes = await getNotes();
+---
+
+<BaseLayout title="Journal" description="Notes from the drawing board, the print shop and the street.">
+  <header class="page-intro" id="journal">
+    <h1>Journal.</h1>
+    <p>Notes from the drawing board, the print shop and the street.</p>
+  </header>
+  <Notes entries={notes} />
+  {!notes.length && <p>New notes coming soon.</p>}
+</BaseLayout>

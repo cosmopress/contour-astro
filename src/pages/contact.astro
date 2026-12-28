@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../site.config';
+import faqs from '../data/faqs.json';
+---
+
+<BaseLayout title="Contact" description="Project enquiries, timelines and frequently asked questions.">
+  <section class="page-intro" id="contact">
+    <h1>Let’s talk.</h1>
+    <p>Tell me what you’re making, who it’s for and when you need it. A rough budget helps me suggest a sensible first step.</p>
+    <a class="contact-link" href={`mailto:${siteConfig.email}`}>{siteConfig.email} ↗</a>
+    <p class="eyebrow">{siteConfig.studio.location} · {siteConfig.studio.availability}</p>
+  </section>
+  <section id="faqs" class="chapter">
+    <div class="section-header"><h2>Frequently asked questions</h2></div>
+    {faqs.map(item => (
+      <details class="faq">
+        <summary>{item.question}</summary>
+        <p>{item.answer}</p>
+      </details>
+    ))}
+  </section>
+</BaseLayout>

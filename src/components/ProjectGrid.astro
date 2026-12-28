@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { siteConfig } from '../site.config';
+import { projectPath } from '../lib/projects';
+import ProjectImage from './ProjectImage.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  compact?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { projects, compact = false, headingLevel: Heading = 'h2' } = Astro.props;
+---
+
+{projects.length > 0 ? (
+  <ul class:list={['project-grid', { compact }]} role="list">
+    {projects.map(({ id, data }, index) => (
+      <li class="project-card">
+        <a class="project-card-link" href={projectPath(id)} aria-labelledby={`project-title-${index}`}>
+          {data.coverImage && data.coverImageAlt && (
+            <div class="project-image">
+              <ProjectImage src={data.coverImage} alt={data.coverImageAlt}
+                width={640} sizes="(max-width: 42rem) calc(100vw - 2.5rem), (max-width: 80rem) 46vw, 39rem"
+                priority={index === 0} />
+            </div>
+          )}
+          <div class="project-card-title">
+            <Heading id={`project-title-${index}`}>{data.title}</Heading>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </div>
+          {data.discipline && <p class="project-discipline">{data.discipline}</p>}
+          {siteConfig.portfolio.showDescriptions && <p class="project-summary">{data.description}</p>}
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty-message">No projects to show yet.</p>
+)}

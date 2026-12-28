@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { noteInfo } from '../lib/journal';
+import { sitePath } from '../lib/paths';
+
+interface Props {
+  entries: CollectionEntry<'journal'>[];
+  headingLevel?: 'h2' | 'h3';
+}
+const { entries, headingLevel: Heading = 'h2' } = Astro.props;
+---
+{entries.map(note => (
+  <a class="ledger note" href={sitePath('/journal/' + note.id.split('/').map(encodeURIComponent).join('/') + '/')}>
+    <small>{note.data.category}</small>
+    <Heading>{note.data.title}</Heading>
+    <small>{noteInfo(note)} ↗</small>
+  </a>
+))}
